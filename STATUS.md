@@ -3,11 +3,9 @@
 Living status for the **labproof.tech** site.
 **Read this first each session to catch up; update it before you finish** (refresh "Current state", add a dated Log entry, adjust "Open threads"). Setup/deploy rules live in `CLAUDE.md`.
 
-## Current state — 2026-11-23 (small fixes built, NOT deployed)
-- Note lists, tablet home layout and `Deploy-VPS.ps1` failure handling are fixed locally. Uncommitted, not live.
-  The new deploy script path has not had a real deploy run yet; its first run needs watching.
-- **New note drafted, not published:** *The Second Memory* (`the-second-memory`, 14 notes once live). Needs Ron's read,
-  especially the three example rules taken from his profile.
+## Current state — 2026-11-23 (deployed)
+- **14 notes.** *The Second Memory* is live, with note lists and the tablet home layout fixed (`c81fea2`).
+- `Deploy-VPS.ps1` ran end to end on the real VPS: nginx test, reload and health check all passed with no manual step.
 
 ## Current state — 2026-09-28 (notes round)
 - **13 notes.** Three research-backed notes published, one per neglected pillar: *The Six-Year Clock*
@@ -61,6 +59,9 @@ against the VPS. Other 12 notes not individually viewed. Not committed or deploy
 found condensed user profiles had the largest effect on agreement sycophancy, so the note treats that as the main risk
 and says the safeguards are unmeasured. Clark & Chalmers rests on search results and secondary summaries (primary page
 returned 403); Wegner's transactive memory dropped because its results could not be verified. web-proof at 375/768/1280.
+**Deployed (Ron: "Deploy both"):** `c81fea2`, secret scan clean. Live check: home, /notes, the new note, two older notes
+and /shou-yu 200; neighbours /kovr, /blueos, /stocktracker, /stocktracker-my, /hkse 200. Live captures of `/` and the new
+note at 375/768/1280: no overflow or broken images.
 
 ### 2026-09-28 (close-out — obsidian-keep)
 Session covered two threads (card accuracy pass; notes round), both shipped and logged below. Close-out: next
@@ -200,16 +201,17 @@ live-verified (card + linked hub page + both market cross-links), committed + pu
 - Initial site built (Astro + Tailwind), deployed to VPS, DNS pointed to VPS, SSL enabled.
 
 ## Open threads / next steps
-- **← NEXT ACTION (2026-11-23): Ron reads *The Second Memory*, then commit + deploy it with the small fixes on his go.** Fixes' original scope:
+- **← NEXT ACTION (2026-11-23): next content pick — project pages, or the next notes (#11, #16, #21 suggested).** Ron decides.
+- ~~Small fixes batch~~ — shipped 2026-11-23 (`c81fea2`). Original scope:
   lists in notes render without bullets/numbers · tablet-width clipping on home note cards + squeezed hero
   buttons · `Deploy-VPS.ps1` aborting on nginx's stderr. Build, web-proof at 375/768/1280, deploy on his go.
 - **BLUEOS Basic/Premium split — proposed, shipped, not yet confirmed by Ron.** Basic = run the counter;
   Premium = menu, bookings, chat, packages, customer records. The "Booking in chat" line rests on the
   Telegram bot, whose production test (flow D of BLUEOS's UAT plan) hasn't run — if it fails, drop the line.
-- **Tablet-width layout bug on the home page (pre-existing, found 2026-09-28):** at ~768px the note cards
+- **Resolved 2026-11-23 — tablet-width layout bug on the home page (found 2026-09-28):** at ~768px the note cards
   clip their dates ("23 JUL 26…") past the card edge and the hero buttons squeeze to three lines. Small CSS
   fix; not started.
-- **`Deploy-VPS.ps1` stderr abort:** under PS 5.1 + `$ErrorActionPreference='Stop'`, `nginx -t`'s stderr
+- **Resolved 2026-11-23 — `Deploy-VPS.ps1` stderr abort:** under PS 5.1 + `$ErrorActionPreference='Stop'`, `nginx -t`'s stderr
   kills the script before `systemctl reload nginx` and the HTTP check. Harmless for static content but the
   script reports failure. Fix: wrap the ssh call so stderr isn't fatal (e.g. `2>&1 | Out-String` or a local
   `$ErrorActionPreference='Continue'` around it).
@@ -217,7 +219,7 @@ live-verified (card + linked hub page + both market cross-links), committed + pu
 - **Notes pipeline:** a 23-idea bank was offered 2026-09-28 (#1–8 process/shipping, #9–23 from the vault's
   Principles, Gotchas and Domains); #9, #15, #20 published. Bank lives in the vault hub note (not this public
   repo). Ron picks per round and asked for research first last time — re-offer, don't assume.
-- **Lists in notes render without bullets/numbers** (Tailwind preflight; `.prose ul/ol` sets no list-style) —
+- **Resolved 2026-11-23 — lists in notes render without bullets/numbers** (Tailwind preflight; `.prose ul/ol` sets no list-style) —
   pre-existing, affects older notes too. Small template fix if wanted.
 - **Deploy coordination (deferred, discussed not started):** multiple Claude sessions deploy to the same VPS and have clobbered each other's SSH `authorized_keys`. Plan: a `manifest` (project → repo → VPS path → URL → local folder) + a manifest-driven **deploy agent** (rsync, append-safe key, deploy lock, stamp deployed commit) + a read-only **dashboard**. Possibly an Obsidian human-knowledge layer on top.
 - **Deploy discipline to adopt:** *commit → deploy that exact commit → stamp the SHA on the server*, so local always provably matches live.
