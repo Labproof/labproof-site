@@ -27,18 +27,23 @@ $TARBALL  = Join-Path $env:TEMP 'labproof.tar.gz'
 Write-Host "==> Building site..." -ForegroundColor Cyan
 Push-Location $SITE_DIR
 npm run build
+$buildExit = $LASTEXITCODE
 Pop-Location
+if ($buildExit -ne 0) { throw "Build failed (exit $buildExit)" }
 
 if (-not (Test-Path $DIST)) { throw "dist/ not found after build" }
 
 Write-Host "==> Packing dist/ ..." -ForegroundColor Cyan
 if (Test-Path $TARBALL) { Remove-Item $TARBALL -Force }
 # Windows ships bsdtar as tar.exe; -C changes into dist so paths are relative to web root
-tar -C $DIST -czf $TARBALL .
+& "$env:SystemRoot\System32\tar.exe" -C $DIST -czf $TARBALL .
+if ($LASTEXITCODE -ne 0) { throw "Packing failed (exit $LASTEXITCODE)" }
 Write-Host ("    archive: {0:N0} KB" -f ((Get-Item $TARBALL).Length / 1KB))
 
 Write-Host "==> Uploading to VPS..." -ForegroundColor Cyan
 scp -i $KEY -o BatchMode=yes $TARBALL "${VPS_USER}@${VPS_IP}:/tmp/labproof.tar.gz"
+# The next step clears the web root, so never continue after a failed upload.
+if ($LASTEXITCODE -ne 0) { throw "Upload failed (exit $LASTEXITCODE)" }
 
 Write-Host "==> Extracting + reloading nginx..." -ForegroundColor Cyan
 # Single-line remote command passed as an ssh argument (avoids here-string/BOM
@@ -51,7 +56,13 @@ $remote = "set -e; " +
   "find $WEB_ROOT -type f -exec chmod 644 {} \;; " +
   "rm -f /tmp/labproof.tar.gz; " +
   "nginx -t && systemctl reload nginx && echo OK"
-ssh -i $KEY -o BatchMode=yes "${VPS_USER}@${VPS_IP}" $remote
+# nginx -t reports success on stderr, which PS 5.1 treats as fatal under 'Stop'.
+# Judge the remote command by its exit code instead.
+$ErrorActionPreference = 'Continue'
+ssh -i $KEY -o BatchMode=yes "${VPS_USER}@${VPS_IP}" $remote 2>&1 | ForEach-Object { Write-Host "    $_" }
+$remoteExit = $LASTEXITCODE
+$ErrorActionPreference = 'Stop'
+if ($remoteExit -ne 0) { throw "Remote deploy failed (exit $remoteExit)" }
 
 Remove-Item $TARBALL -Force -ErrorAction SilentlyContinue
 

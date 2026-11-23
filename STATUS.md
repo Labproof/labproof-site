@@ -3,6 +3,12 @@
 Living status for the **labproof.tech** site.
 **Read this first each session to catch up; update it before you finish** (refresh "Current state", add a dated Log entry, adjust "Open threads"). Setup/deploy rules live in `CLAUDE.md`.
 
+## Current state — 2026-11-23 (small fixes built, NOT deployed)
+- Note lists, tablet home layout and `Deploy-VPS.ps1` failure handling are fixed locally. Uncommitted, not live.
+  The new deploy script path has not had a real deploy run yet; its first run needs watching.
+- **New note drafted, not published:** *The Second Memory* (`the-second-memory`, 14 notes once live). Needs Ron's read,
+  especially the three example rules taken from his profile.
+
 ## Current state — 2026-09-28 (notes round)
 - **13 notes.** Three research-backed notes published, one per neglected pillar: *The Six-Year Clock*
   (malaysian-market-insights), *Reach Is Not Quality* (intelligence-service-building), *One Wrong Suggestion
@@ -41,6 +47,21 @@ Living status for the **labproof.tech** site.
 - **Deploy:** `.\Deploy-VPS.ps1` (build → rsync/scp dist → reload nginx). Deploys from the working folder (not a pinned commit — see Open threads).
 
 ## Log (newest first)
+### 2026-11-23
+Small fixes batch built (Ron picked fixes + notes round). Drift check clean. **Lists:** `.prose ul/ol` now show
+bullets/numbers with green markers. **Tablet:** hero stacks and note cards go single-column below `lg`; hero buttons
+no longer wrap; this also fixes the hero headline breaking over four lines at 768. **Deploy script:** judges remote
+success by exit code, so nginx's stderr no longer aborts it; now stops on a failed build, pack or upload (an unchecked
+failed upload would have continued into clearing the web root); `tar` pinned to System32.
+Checked: build passes (16 pages); web-proof on `/` at 375/640/768/1024/1280 and one list-heavy note at
+375/768/1024/1280, no overflow or broken images. Exit-code handling tested locally with simulated stderr; not yet run
+against the VPS. Other 12 notes not individually viewed. Not committed or deployed; waiting on Ron's go.
+**Note drafted:** Ron chose Obsidian memory + user profile as the topic, as one sequel to *The Folder Is the Memory*
+(rejected: a two-note pair, which would expose more of how he operates). Research changed the thesis: a CHI 2026 study
+found condensed user profiles had the largest effect on agreement sycophancy, so the note treats that as the main risk
+and says the safeguards are unmeasured. Clark & Chalmers rests on search results and secondary summaries (primary page
+returned 403); Wegner's transactive memory dropped because its results could not be verified. web-proof at 375/768/1280.
+
 ### 2026-09-28 (close-out — obsidian-keep)
 Session covered two threads (card accuracy pass; notes round), both shipped and logged below. Close-out: next
 action set to the small fixes batch. Vault corrected: Limitation Act claims in `Credit & Debt Recovery
@@ -179,7 +200,7 @@ live-verified (card + linked hub page + both market cross-links), committed + pu
 - Initial site built (Astro + Tailwind), deployed to VPS, DNS pointed to VPS, SSL enabled.
 
 ## Open threads / next steps
-- **← NEXT ACTION (Ron, 2026-09-28 close-out): small fixes batch** — one pass on the three logged defects below:
+- **← NEXT ACTION (2026-11-23): Ron reads *The Second Memory*, then commit + deploy it with the small fixes on his go.** Fixes' original scope:
   lists in notes render without bullets/numbers · tablet-width clipping on home note cards + squeezed hero
   buttons · `Deploy-VPS.ps1` aborting on nginx's stderr. Build, web-proof at 375/768/1280, deploy on his go.
 - **BLUEOS Basic/Premium split — proposed, shipped, not yet confirmed by Ron.** Basic = run the counter;

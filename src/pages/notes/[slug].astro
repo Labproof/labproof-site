@@ -108,8 +108,20 @@ const pillarLabels = {
     @apply mb-6 pl-6 space-y-2;
   }
 
+  .prose ul {
+    @apply list-disc;
+  }
+
+  .prose ol {
+    @apply list-decimal;
+  }
+
   .prose li {
     @apply text-slate;
+  }
+
+  .prose li::marker {
+    color: #1F7A52;
   }
 
   .prose li strong {
