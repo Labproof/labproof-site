@@ -215,7 +215,10 @@ live-verified (card + linked hub page + both market cross-links), committed + pu
   kills the script before `systemctl reload nginx` and the HTTP check. Harmless for static content but the
   script reports failure. Fix: wrap the ssh call so stderr isn't fatal (e.g. `2>&1 | Out-String` or a local
   `$ErrorActionPreference='Continue'` around it).
-- **OUTLINK card:** revisit when Outlink QR moves from test deployment to production (cutover pending).
+- **OUTLINK card:** revisit when Outlink QR moves from test deployment to production (cutover pending). Also check its
+  wording against Outlink's re-filing as Kraken-owned (2026-11, per the workspace registry) — not done 2026-11-23.
+- **Project grid at desktop (seen 2026-11-23):** four cards in a three-column grid leave KOVR alone on the second row.
+  Cosmetic; not started.
 - **Notes pipeline:** a 23-idea bank was offered 2026-09-28 (#1–8 process/shipping, #9–23 from the vault's
   Principles, Gotchas and Domains); #9, #15, #20 published. Bank lives in the vault hub note (not this public
   repo). Ron picks per round and asked for research first last time — re-offer, don't assume.
