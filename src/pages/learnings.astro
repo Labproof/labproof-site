@@ -1,0 +1,150 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+// Each statement shows as one line in the list. Clicking it opens the deeper explanation.
+// To add a statement: add an object. `parts` is optional (for sayings with several pieces);
+// `body` is the explanation, one string per paragraph.
+type Part = { cn: string; py: string; en: string };
+type Statement = { id: string; cn: string; py?: string; en: string; body?: string[]; parts?: Part[] };
+
+const statements: Statement[] = [
+  {
+    id: 'six-virtues',
+    cn: '善是根（溫度），書是光（方向），和是牆（擋風），孝是路（延續），勤是柴（煙火），儉是權（底氣）。',
+    py: 'shàn shì gēn (wēn dù), shū shì guāng (fāng xiàng), hé shì qiáng (dǎng fēng), xiào shì lù (yán xù), qín shì chái (yān huǒ), jiǎn shì quán (dǐ qì)',
+    en: 'Six virtues of a family.',
+    parts: [
+      { cn: '善是根', py: 'shàn shì gēn', en: 'Kindness is the root' },
+      { cn: '書是光', py: 'shū shì guāng', en: 'Books are the light' },
+      { cn: '和是牆', py: 'hé shì qiáng', en: 'Harmony is the wall' },
+      { cn: '孝是路', py: 'xiào shì lù', en: 'Filial piety is the road' },
+      { cn: '勤是柴', py: 'qín shì chái', en: 'Diligence is the firewood' },
+      { cn: '儉是權', py: 'jiǎn shì quán', en: 'Thrift is power' },
+    ],
+  },
+];
+---
+
+<Layout
+  title="Insightful Learnings"
+  description="Short statements our family lives by. Open one to read what it means."
+>
+  <Header />
+
+  <main class="pt-[120px] pb-24 px-6 md:px-20">
+    <div class="max-w-3xl mx-auto">
+
+      <a
+        href="/shou-yu"
+        class="inline-block mb-12 font-mono text-xs font-medium tracking-widest uppercase text-green hover:text-ink transition-colors"
+      >
+        ← 守余
+      </a>
+
+      <p class="font-mono text-xs font-medium tracking-widest uppercase text-slate mb-6">
+        家道 · jiā dào · The family way
+      </p>
+
+      <section class="mb-14">
+        <h1 class="font-newsreader text-4xl md:text-5xl text-ink font-medium mb-4">Insightful Learnings</h1>
+        <p class="text-slate text-base leading-relaxed">
+          Short statements worth keeping. Tap one to read what it means.
+        </p>
+      </section>
+
+      <ol class="space-y-4">
+        {statements.map((s) => (
+          <li id={s.id}>
+            <details class="learning group rounded-card bg-card border border-line transition-shadow duration-200 hover:shadow-card-hover open:shadow-card-hover">
+              <summary class="cursor-pointer list-none p-6 md:p-8 flex items-start gap-4">
+                <div class="flex-1 min-w-0">
+                  <p class="statement-cn text-ink mb-2">
+                    {s.cn.split('，').map((chunk, i, all) => (
+                      <span class="whitespace-nowrap">{chunk}{i < all.length - 1 ? '，' : ''}</span>
+                    ))}
+                  </p>
+                  {s.py && (
+                    <p class="font-mono text-xs leading-relaxed tracking-wide text-green mb-3">
+                      {s.py.split(', ').map((chunk, i, all) => (
+                        <><span class="whitespace-nowrap">{chunk}{i < all.length - 1 ? ',' : ''}</span>{' '}</>
+                      ))}
+                    </p>
+                  )}
+                  <p class="font-newsreader text-lg text-slate">{s.en}</p>
+                </div>
+                <span class="chevron mt-1 font-mono text-green text-lg shrink-0" aria-hidden="true">+</span>
+              </summary>
+
+              <div class="px-6 md:px-8 pb-8 border-t border-line pt-6">
+                {s.body && s.body.map((p) => (
+                  <p class="font-newsreader text-lg leading-relaxed text-ink mb-6">{p}</p>
+                ))}
+
+                {s.parts && (
+                  <div class="space-y-5">
+                    {s.parts.map((p) => (
+                      <div class="border-l-2 border-green pl-5">
+                        <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-1">
+                          <span class="part-cn text-ink">{p.cn}</span>
+                          <span class="font-mono text-xs tracking-widest uppercase text-green">{p.py}</span>
+                        </div>
+                        <p class="font-newsreader text-lg text-ink font-medium">{p.en}</p>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </details>
+          </li>
+        ))}
+      </ol>
+
+    </div>
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+  .statement-cn,
+  .part-cn,
+  .gives-cn {
+    font-family: 'PingFang TC', 'PingFang SC', 'Microsoft JhengHei', 'Microsoft YaHei', 'Noto Sans TC', 'Noto Sans SC', sans-serif;
+  }
+
+  .statement-cn {
+    font-weight: 600;
+    font-size: clamp(18px, 2.6vw, 24px);
+    line-height: 1.6;
+    letter-spacing: 0.02em;
+  }
+
+  .part-cn {
+    font-weight: 700;
+    font-size: 26px;
+    letter-spacing: 0.04em;
+  }
+
+  .gives-cn {
+    font-weight: 600;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .chevron {
+    transition: transform 0.2s ease;
+  }
+  details[open] .chevron {
+    transform: rotate(45deg);
+  }
+</style>
+
+<script>
+  // Open the statement named in the link, e.g. /learnings#six-virtues
+  const target = location.hash && document.querySelector(location.hash + ' details');
+  if (target) (target as HTMLDetailsElement).open = true;
+</script>

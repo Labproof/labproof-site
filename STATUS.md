@@ -45,6 +45,32 @@ Living status for the **labproof.tech** site.
 - **Deploy:** `.\Deploy-VPS.ps1` (build → rsync/scp dist → reload nginx). Deploys from the working folder (not a pinned commit — see Open threads).
 
 ## Log (newest first)
+### 2026-12-04 (grammar + pinyin)
+Ron asked for pinyin and proper Mandarin grammar. "=" replaced with 是, full-width punctuation, ending 。, 烟 → 煙
+(traditional, to match the rest): 善是根（溫度），書是光（方向），和是牆（擋風），孝是路（延續），勤是柴（煙火），儉是權（底氣）。
+Pinyin under the statement and on each line. Together with the (fix) entry below, **deployed 2026-12-04** on Ron's
+go; live /learnings checked (200, new text present). Not committed to git yet.
+
+### 2026-12-04 (fix)
+Ron: the English was off and the explanations inaccurate. Six-virtues statement now shows only literal English per
+line (Kindness is the root · Books are the light · Harmony is the wall · Filial piety is the road · Diligence is the
+firewood · Thrift is power). Claude-written explanations and the "what it gives" lines removed. Built + checked locally.
+
+### 2026-12-04 (later)
+Ron: learnings should be their own page. New **`/learnings`** page (`src/pages/learnings.astro`): a list of
+statements; each opens in place (`<details>`) to its deeper explanation. Data lives in the `statements` array at the
+top of the file (add an object to add a statement; `parts` optional). Seeded with the six-virtues saying; the
+explanations are Claude's draft for Ron to approve. Section removed from `/shou-yu`, replaced by a link card; footer
+gets a "Learnings" link. Built + checked locally (desktop + 375px, no overflow). **Deployed 2026-12-04** on Ron's go
+(live check OK). **Not committed yet.**
+
+### 2026-12-04
+守余 page (`src/pages/shou-yu.astro`): added an **Insightful Learnings** section between the Inner Question and the
+closing card. Six cards from Ron's saying 善=根(溫度)、書=光(方向)、和=牆(擋風)、孝=路(延續)、勤=柴(烟火)、儉=權(底氣),
+kept in Ron's own characters (traditional, plus 烟 as he wrote it). English lines are a draft for Ron to approve.
+Built and checked locally at desktop and 375px (no overflow). **Deployed 2026-12-04** on Ron's go (live check OK);
+**not committed yet.**
+
 ### 2026-11-23
 Small fixes batch built (Ron picked fixes + notes round). Drift check clean. **Lists:** `.prose ul/ol` now show
 bullets/numbers with green markers. **Tablet:** hero stacks and note cards go single-column below `lg`; hero buttons
