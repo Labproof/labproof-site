@@ -3,6 +3,10 @@
 Living status for the **labproof.tech** site.
 **Read this first each session to catch up; update it before you finish** (refresh "Current state", add a dated Log entry, adjust "Open threads"). Setup/deploy rules live in `CLAUDE.md`.
 
+## Current state — 2026-12-04 (deployed)
+- New **`/learnings`** page live (linked from /shou-yu and the footer), seeded with the six-virtues saying in Chinese,
+  pinyin and literal English. Committed and pushed (`7c8451f`).
+
 ## Current state — 2026-11-23 (deployed)
 - **14 notes.** *The Second Memory* is live, with note lists and the tablet home layout fixed (`c81fea2`).
 - `Deploy-VPS.ps1` ran end to end on the real VPS: nginx test, reload and health check all passed with no manual step.
@@ -45,6 +49,11 @@ Living status for the **labproof.tech** site.
 - **Deploy:** `.\Deploy-VPS.ps1` (build → rsync/scp dist → reload nginx). Deploys from the working folder (not a pinned commit — see Open threads).
 
 ## Log (newest first)
+### 2026-12-05 (close-out — obsidian-keep)
+Learnings thread closed out: everything from 12-04 is deployed and committed (`7c8451f`, pushed). Decision on record:
+the page carries Ron's own words only (Chinese, pinyin, literal English); no Claude-written interpretation unless he
+writes or approves it. Next action unchanged: next content pick.
+
 ### 2026-12-04 (grammar + pinyin)
 Ron asked for pinyin and proper Mandarin grammar. "=" replaced with 是, full-width punctuation, ending 。, 烟 → 煙
 (traditional, to match the rest): 善是根（溫度），書是光（方向），和是牆（擋風），孝是路（延續），勤是柴（煙火），儉是權（底氣）。
@@ -227,6 +236,8 @@ live-verified (card + linked hub page + both market cross-links), committed + pu
 - Initial site built (Astro + Tailwind), deployed to VPS, DNS pointed to VPS, SSL enabled.
 
 ## Open threads / next steps
+- **/learnings — add statements as Ron gives them** (one object in the `statements` array of `src/pages/learnings.astro`).
+  Literal English only; a `body` explanation only in Ron's words or with his approval.
 - **← NEXT ACTION (2026-11-23): next content pick — project pages, or the next notes (#11, #16, #21 suggested).** Ron decides.
 - ~~Small fixes batch~~ — shipped 2026-11-23 (`c81fea2`). Original scope:
   lists in notes render without bullets/numbers · tablet-width clipping on home note cards + squeezed hero
